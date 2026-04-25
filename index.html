@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Design India — Creative Digital Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bg: '#F3F0E6',
+                        'bg-alt': '#FCFBF5',
+                        card: '#E7DFC6',
+                        dark: '#3F3A33',
+                        'dark-hover': '#2A2621',
+                        body: '#6A6456',
+                        heading: '#3F3A33',
+                        accent: '#C49A5A',
+                        border: '#DCCFB8',
+                        light: '#F3F0E6',
+                    },
+                    fontFamily: {
+                        body: ['Libre Baskerville', 'serif'],
+                        heading: ['Lora', 'serif'],
+                        mono: ['IBM Plex Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --color-bg: #F3F0E6;
+            --color-text: #6A6456;
+            --color-primary: #C49A5A;
+            --color-border: #DCCFB8;
+        }
+        body {
+            font-family: 'Libre Baskerville', serif;
+            color: #6A6456;
+            background-color: #F3F0E6;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Lora', serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .hero-overlay { background: rgba(63, 58, 51, 0.4); }
+        details > summary::-webkit-details-marker { display: none; }
+        details > summary { list-style: none; }
+        .project-card:hover .project-img { transform: scale(1.05); }
+        .project-card:hover .project-title { color: #C49A5A; }
+        .service-card:hover { border-color: #C49A5A; }
+        .service-card:hover .service-icon { background-color: #C49A5A; color: #F3F0E6; }
+        .nav-link:hover { color: #C49A5A; }
+        .email-link { text-decoration: none; transition: color 0.15s ease; }
+        .email-link:hover { color: #C49A5A !important; }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up { animation: fadeInUp 0.8s ease-out forwards; }
+        .animate-delay-100 { animation-delay: 0.1s; opacity: 0; }
+        .animate-delay-200 { animation-delay: 0.2s; opacity: 0; }
+        .animate-delay-300 { animation-delay: 0.3s; opacity: 0; }
+        .animate-delay-400 { animation-delay: 0.4s; opacity: 0; }
+        .toast { transform: translateY(100px); opacity: 0; transition: all 0.4s ease; }
+        .toast.show { transform: translateY(0); opacity: 1; }
+        .toast.error { background: #991b1b; }
+        .mobile-menu { transform: translateX(100%); transition: transform 0.3s ease; }
+        .mobile-menu.open { transform: translateX(0); }
+        .stat-number { font-variant-numeric: tabular-nums; }
+    </style>
+</head>
+<body>
+
+    <div id="toast" class="toast fixed bottom-6 right-6 z-[100] bg-dark text-light px-6 py-4 rounded-lg shadow-lg flex items-center gap-3 font-mono text-sm max-w-sm">
+        <iconify-icon id="toast-icon" icon="lucide:check-circle" width="20" class="text-accent flex-shrink-0"></iconify-icon>
+        <span id="toast-message">Message sent successfully!</span>
+    </div>
+
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 h-20 flex items-center transition-all duration-300" style="background: rgba(243, 240, 230, 0.95); backdrop-filter: blur(4px);">
+        <div class="max-w-7xl mx-auto w-full px-6 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-dark rounded-lg flex items-center justify-center">
+                    <span class="text-light font-heading font-semibold text-lg">W</span>
+                </div>
+                <div>
+                    <span class="font-heading font-semibold text-heading text-lg tracking-tight">Web Design India</span>
+                    <span class="hidden sm:block font-mono text-xs text-body/60 -mt-0.5">[w.d.i]</span>
+                </div>
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#services" class="nav-link font-mono text-xs uppercase tracking-wider text-body transition-colors duration-150">Services</a>
+                <a href="#work" class="nav-link font-mono text-xs uppercase tracking-wider text-body transition-colors duration-150">Work</a>
+                <a href="#about" class="nav-link font-mono text-xs uppercase tracking-wider text-body transition-colors duration-150">About</a>
+                <a href="#testimonials" class="nav-link font-mono text-xs uppercase tracking-wider text-body transition-colors duration-150">Reviews</a>
+                <a href="#faq" class="nav-link font-mono text-xs uppercase tracking-wider text-body transition-colors duration-150">FAQ</a>
+                <a href="#contact" class="inline-block bg-dark text-light font-mono text-xs uppercase tracking-wider px-6 py-3 rounded hover:bg-dark-hover transition-all duration-150">Let's Talk</a>
+            </div>
+            <button id="menu-btn" class="md:hidden w-10 h-10 flex items-center justify-center" aria-label="Menu">
+                <iconify-icon icon="lucide:menu" width="24" class="text-heading"></iconify-icon>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 bottom-0 w-80 max-w-full z-[60] bg-bg-alt shadow-xl p-8 flex flex-col">
+        <div class="flex justify-between items-center mb-10">
+            <span class="font-heading font-semibold text-heading">Menu</span>
+            <button id="menu-close" class="w-10 h-10 flex items-center justify-center">
+                <iconify-icon icon="lucide:x" width="24" class="text-heading"></iconify-icon>
+            </button>
+        </div>
+        <div class="flex flex-col gap-6">
+            <a href="#services" class="mobile-nav-link font-mono text-sm uppercase tracking-wider text-body hover:text-accent transition-colors">Services</a>
+            <a href="#work" class="mobile-nav-link font-mono text-sm uppercase tracking-wider text-body hover:text-accent transition-colors">Work</a>
+            <a href="#about" class="mobile-nav-link font-mono text-sm uppercase tracking-wider text-body hover:text-accent transition-colors">About</a>
+            <a href="#testimonials" class="mobile-nav-link font-mono text-sm uppercase tracking-wider text-body hover:text-accent transition-colors">Reviews</a>
+            <a href="#faq" class="mobile-nav-link font-mono text-sm uppercase tracking-wider text-body hover:text-accent transition-colors">FAQ</a>
+        </div>
+        <div class="mt-auto">
+            <a href="#contact" class="mobile-nav-link block text-center bg-dark text-light font-mono text-xs uppercase tracking-wider px-6 py-3 rounded hover:bg-dark-hover transition-all duration-150">Let's Talk</a>
+            <div class="mt-6 space-y-2">
+                <a href="tel:8000765448" class="flex items-center gap-2 font-mono text-xs text-body/70 hover:text-accent transition-colors duration-150">
+                    <iconify-icon icon="lucide:phone" width="14"></iconify-icon> 8000765448
+                </a>
+                <a href="mailto:webdesignindia24@gmail.com" class="email-link flex items-center gap-2 font-mono text-xs text-body/70">
+                    <iconify-icon icon="lucide:mail" width="14"></iconify-icon> webdesignindia24@gmail.com
+                </a>
+                <a href="https://maps.google.com/?q=Sri+Ganganagar+Rajasthan+335002" target="_blank" class="flex items-center gap-2 font-mono text-xs text-body/70 hover:text-accent transition-colors duration-150">
+                    <iconify-icon icon="lucide:map-pin" width="14"></iconify-icon> Sri Ganganagar, Rajasthan 335002
+                </a>
+            </div>
+        </div>
+    </div>
+    <div id="menu-overlay" class="fixed inset-0 bg-dark/30 z-[55] hidden"></div>
+
+    <section class="relative min-h-[700px] h-screen flex items-center justify-center mt-20">
+        <img src="https://picsum.photos/seed/wdi-hero-studio/1920/1080.jpg" alt="Web Design Studio" class="absolute inset-0 w-full h-full object-cover">
+        <div class="hero-overlay absolute inset-0"></div>
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+            <p class="font-mono text-xs uppercase tracking-widest text-light/80 mb-6 animate-fade-in-up animate-delay-100">Creative Digital Studio — [w.d.i]</p>
+            <h1 class="text-5xl md:text-7xl text-light leading-[1.1] tracking-tight mb-6 animate-fade-in-up animate-delay-200">
+                I Design Websites<br><span class="italic text-accent">That Work</span>
+            </h1>
+            <p class="text-lg md:text-xl text-light/80 leading-relaxed max-w-2xl mx-auto mb-10 animate-fade-in-up animate-delay-300">Crafting beautiful, high-performing websites that convert visitors into customers. Based in Sri Ganganagar, Rajasthan — serving globally.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up animate-delay-400">
+                <a href="#work" class="inline-block bg-light text-dark font-mono text-xs uppercase tracking-wider px-8 py-3 rounded hover:bg-card transition-all duration-150">View My Work</a>
+                <a href="#contact" class="inline-block border border-light text-light font-mono text-xs uppercase tracking-wider px-8 py-3 rounded hover:bg-light/10 transition-all duration-150">Get A Quote</a>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 animate-bounce">
+            <iconify-icon icon="lucide:chevron-down" width="24" class="text-light/60"></iconify-icon>
+        </div>
+    </section>
+
+    <section class="bg-dark py-12 md:py-16">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div><div class="stat-number font-heading text-3xl md:text-4xl text-light" data-target="150">0</div><p class="font-mono text-xs uppercase tracking-wider text-light/60 mt-2">Projects Delivered</p></div>
+            <div><div class="stat-number font-heading text-3xl md:text-4xl text-light" data-target="98">0</div><p class="font-mono text-xs uppercase tracking-wider text-light/60 mt-2">Client Satisfaction %</p></div>
+            <div><div class="stat-number font-heading text-3xl md:text-4xl text-light" data-target="8">0</div><p class="font-mono text-xs uppercase tracking-wider text-light/60 mt-2">Years Experience</p></div>
+            <div><div class="stat-number font-heading text-3xl md:text-4xl text-light" data-target="50">0</div><p class="font-mono text-xs uppercase tracking-wider text-light/60 mt-2">Happy Clients</p></div>
+        </div>
+    </section>
+
+    <section id="services" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <p class="font-mono text-xs font-bold uppercase tracking-widest text-accent mb-4">What I Do</p>
+                <h2 class="text-4xl md:text-5xl text-heading tracking-tight leading-none mb-6">Services That<br>Drive Results</h2>
+                <p class="text-base text-body/80 leading-relaxed">Every website I build is strategically designed to help your business grow — from first impression to final conversion.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-x-8 gap-y-12">
+                <div class="service-card border border-border rounded-lg p-8 bg-bg-alt transition-colors duration-150 cursor-default">
+                    <div class="service-icon w-12 h-12 rounded-lg bg-card flex items-center justify-center mb-6 transition-all duration-150"><iconify-icon icon="lucide:layout" width="24" class="text-heading"></iconify-icon></div>
+                    <h3 class="font-heading text-xl text-heading tracking-tight mb-3">Website Design</h3>
+                    <p class="text-sm text-body/80 leading-relaxed">Custom, responsive designs tailored to your brand. Every pixel placed with purpose to create lasting first impressions.</p>
+                </div>
+                <div class="service-card border border-border rounded-lg p-8 bg-bg-alt transition-colors duration-150 cursor-default">
+                    <div class="service-icon w-12 h-12 rounded-lg bg-card flex items-center justify-center mb-6 transition-all duration-150"><iconify-icon icon="lucide:code-2" width="24" class="text-heading"></iconify-icon></div>
+                    <h3 class="font-heading text-xl text-heading tracking-tight mb-3">Web Development</h3>
+                    <p class="text-sm text-body/80 leading-relaxed">Clean, efficient code that loads fast and works flawlessly across all devices and browsers. Built to scale.</p>
+                </div>
+                <div class="service-card border border-border rounded-lg p-8 bg-bg-alt transition-colors duration-150 cursor-default">
+                    <div class="service-icon w-12 h-12 rounded-lg bg-card flex items-center justify-center mb-6 transition-all duration-150"><iconify-icon icon="lucide:shopping-bag" width="24" class="text-heading"></iconify-icon></div>
+                    <h3 class="font-heading text-xl text-heading tracking-tight mb-3">E-Commerce</h3>
+                    <p class="text-sm text-body/80 leading-relaxed">Online stores that sell. From product pages to checkout flow, optimized for maximum conversions and seamless UX.</p>
+                </div>
+                <div class="service-card border border-border rounded-lg p-8 bg-bg-alt transition-colors duration-150 cursor-default">
+                    <div class="service-icon w-12 h-12 rounded-lg bg-card flex items-center justify-center mb-6 transition-all duration-150"><iconify-icon icon="lucide:search" width="24" class="text-heading"></iconify-icon></div>
+                    <h3 class="font-heading text-xl text-heading tracking-tight mb-3">SEO Optimization</h3>
+                    <p class="text-sm text-body/80 leading-relaxed">Get found on Google. Technical SEO, on-page optimization, and content strategy to drive organic traffic to your site.</p>
+                </div>
+                <div class="service-card border border-border rounded-lg p-8 bg-bg-alt transition-colors duration-150 cursor-default">
+                    <div class="service-icon w-12 h-12 rounded-lg bg-card flex items-center justify-center mb-6 transition-all duration-150"><iconify-icon icon="lucide:smartphone" width="24" class="text-heading"></iconify-icon></div>
+                    <h3 class="font-heading text-xl text-heading tracking-tight mb-3">Responsive Design</h3>
+                    <p class="text-sm text-body/80 leading-relaxed">Mobile-first approach ensuring your website looks and performs beautifully on every screen size, from phone to desktop.</p>
+                </div>
+                <div class="service-card border border-border rounded-lg p-8 bg-bg-alt transition-colors duration-150 cursor-default">
+                    <div class="service-icon w-12 h-12 rounded-lg bg-card flex items-center justify-center mb-6 transition-all duration-150"><iconify-icon icon="lucide:refresh-cw" width="24" class="text-heading"></iconify-icon></div>
+                    <h3 class="font-heading text-xl text-heading tracking-tight mb-3">Maintenance & Support</h3>
+                    <p class="text-sm text-body/80 leading-relaxed">Ongoing updates, security patches, performance monitoring, and technical support so you can focus on your business.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="work" class="py-24 px-6 bg-bg-alt">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <p class="font-mono text-xs font-bold uppercase tracking-widest text-accent mb-4">Portfolio</p>
+                <h2 class="text-4xl md:text-5xl text-heading tracking-tight leading-none mb-6">Selected Work</h2>
+                <p class="text-base text-body/80 leading-relaxed">A curated collection of projects I'm proud of. Each one tells a story of collaboration, strategy, and craft.</p>
+            </div>
+            <div class="project-card grid md:grid-cols-2 gap-0 border border-border rounded-lg overflow-hidden mb-12 bg-bg">
+                <div class="overflow-hidden"><img src="https://picsum.photos/seed/wdi-project-ecom/800/600.jpg" alt="E-Commerce Redesign" class="project-img w-full h-full object-cover transition-transform duration-500"></div>
+                <div class="p-8 md:p-12 flex flex-col justify-center">
+                    <p class="font-mono text-xs font-bold uppercase tracking-widest text-accent mb-3">E-Commerce · UI/UX</p>
+                    <h3 class="project-title font-heading text-2xl md:text-3xl text-heading tracking-tight mb-4 transition-colors duration-150">Luxury Fashion Store</h3>
+                    <p class="text-sm text-body/80 leading-relaxed mb-6">Complete redesign of a high-end fashion e-commerce platform. Increased conversion rate by 45% with improved UX and faster load times.</p>
+                    <div class="flex flex-wrap gap-2"><span class="font-mono text-xs px-3 py-1 bg-card rounded-full text-body/70">Shopify</span><span class="font-mono text-xs px-3 py-1 bg-card rounded-full text-body/70">Custom Theme</span><span class="font-mono text-xs px-3 py-1 bg-card rounded-full text-body/70">UI/UX</span></div>
+                </div>
+            </div>
+            <div class="project-card grid md:grid-cols-2 gap-0 border border-border rounded-lg overflow-hidden mb-12 bg-bg">
+                <div class="overflow-hidden md:order-2"><img src="https://picsum.photos/seed/wdi-project-saas/800/600.jpg" alt="SaaS Dashboard" class="project-img w-full h-full object-cover transition-transform duration-500"></div>
+                <div class="p-8 md:p-12 flex flex-col justify-center md:order-1">
+                    <p class="font-mono text-xs font-bold uppercase tracking-widest text-accent mb-3">SaaS · Web App</p>
+                    <h3 class="project-title font-heading text-2xl md:text-3xl text-heading tracking-tight mb-4 transition-colors duration-150">Analytics Dashboard</h3>
+                    <p class="text-sm text-body/80 leading-relaxed mb-6">Designed and developed a real-time analytics dashboard for a SaaS startup. Complex data made simple and actionable through thoughtful information architecture.</p>
+                    <div class="flex flex-wrap gap-2"><span class="font-mono text-xs px-3 py-1 bg-card rounded-full text-body/70">React</span><span class="font-mono text-xs px-3 py-1 bg-card rounded-full text-body/70">Tailwind CSS</span><span class="font-mono text-xs px-3 py-1 bg-card rounded-full text-body/70">Dashboard</span></div>
+                </div>
+            </div>
+            <div class="project-card grid md:grid-cols-2 gap-0 border border-border rounded-lg overflow-hidden bg-bg">
+                <div class="overflow-hidden"><img src="https://picsum.photos/seed/wdi-project-restaurant/800/600.jpg" alt="Restaurant Website" class="project-img w-full h-full object-cover transition-transform duration-500"></div>
+                <div class="p-8 md:p-12 flex flex-col justify-center">
+                    <p class="font-mono text-xs font-bold uppercase tracking-widest text-accent mb-3">Hospitality · Branding</p>
+                    <h3 class="project-title font-heading text-2xl md:text-3xl text-heading tracking-tight mb-4 transition-colors duration-150">Fine Dining Restaurant</h3>
+                    <p class="text-sm text-body/80 leading-relaxed mb-6">An elegant website for a premium restaurant featuring online reservations, menu showcase, and atmospheric photography. 3x increase in table bookings.</p>
+                    <div class="flex flex-wrap gap-2"><span class="font-mono text-xs px-3 py-1 bg-card rounded-full text-body/70">WordPress</span><span class="font-mono text-xs px-3 py-1 bg-card rounded-full text-body/70">Custom Design</span><span class="font-mono text-xs px-3 py-1 bg-card rounded-full text-body/70">Responsive</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+            <div class="overflow-hidden rounded-lg"><img src="https://picsum.photos/seed/wdi-designer-portrait/700/900.jpg" alt="Web Designer" class="w-full h-[500px] md:h-[600px] object-cover"></div>
+            <div>
+                <p class="font-mono text-xs font-bold uppercase tracking-widest text-accent mb-4">About Me</p>
+                <h2 class="text-4xl md:text-5xl text-heading tracking-tight leading-none mb-6">Designing With<br>Purpose & Passion</h2>
+                <p class="text-base text-body/80 leading-relaxed mb-6">I'm a passionate web designer and developer based in Sri Ganganagar, Rajasthan with over 8 years of experience crafting digital experiences. I believe great design isn't just about how it looks — it's about how it works, how it feels, and most importantly, how it performs.</p>
+                <p class="text-base text-body/80 leading-relaxed mb-8">Every project I take on begins with understanding your business, your audience, and your goals. I combine strategic thinking with pixel-perfect execution to deliver websites that don't just sit pretty — they drive real results.</p>
+                <div class="grid grid-cols-2 gap-6 mb-8">
+                    <div class="flex items-start gap-3"><iconify-icon icon="lucide:check" width="18" class="text-accent mt-0.5 flex-shrink-0"></iconify-icon><span class="text-sm text-body">Pixel-Perfect Design</span></div>
+                    <div class="flex items-start gap-3"><iconify-icon icon="lucide:check" width="18" class="text-accent mt-0.5 flex-shrink-0"></iconify-icon><span class="text-sm text-body">Mobile First Approach</span></div>
+                    <div class="flex items-start gap-3"><iconify-icon icon="lucide:check" width="18" class="text-accent mt-0.5 flex-shrink-0"></iconify-icon><span class="text-sm text-body">SEO Friendly Code</span></div>
+                    <div class="flex items-start gap-3"><iconify-icon icon="lucide:check" width="18" class="text-accent mt-0.5 flex-shrink-0"></iconify-icon><span class="text-sm text-body">Fast Performance</span></div>
+                    <div class="flex items-start gap-3"><iconify-icon icon="lucide:check" width="18" class="text-accent mt-0.5 flex-shrink-0"></iconify-icon><span class="text-sm text-body">On-Time Delivery</span></div>
+                    <div class="flex items-start gap-3"><iconify-icon icon="lucide:check" width="18" class="text-accent mt-0.5 flex-shrink-0"></iconify-icon><span class="text-sm text-body">Ongoing Support</span></div>
+                </div>
+                <a href="#contact" class="inline-block bg-dark text-light font-mono text-xs uppercase tracking-wider px-8 py-3 rounded hover:bg-dark-hover transition-all duration-150">Work With Me</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-dark">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <p class="font-mono text-xs font-bold uppercase tracking-widest text-accent mb-4">How I Work</p>
+                <h2 class="text-4xl md:text-5xl text-light tracking-tight leading-none mb-6">My Design Process</h2>
+                <p class="text-base text-light/70 leading-relaxed">A proven, structured approach that turns your vision into a high-performing website — on time, every time.</p>
+            </div>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center"><div class="w-16 h-16 rounded-full border-2 border-accent flex items-center justify-center mx-auto mb-6"><span class="font-mono text-sm text-accent font-medium">01</span></div><h3 class="font-heading text-lg text-light tracking-tight mb-3">Discover</h3><p class="text-sm text-light/60 leading-relaxed">Understanding your business, goals, audience, and competitors through in-depth research.</p></div>
+                <div class="text-center"><div class="w-16 h-16 rounded-full border-2 border-accent flex items-center justify-center mx-auto mb-6"><span class="font-mono text-sm text-accent font-medium">02</span></div><h3 class="font-heading text-lg text-light tracking-tight mb-3">Design</h3><p class="text-sm text-light/60 leading-relaxed">Creating wireframes and visual designs that align with your brand and engage your users.</p></div>
+                <div class="text-center"><div class="w-16 h-16 rounded-full border-2 border-accent flex items-center justify-center mx-auto mb-6"><span class="font-mono text-sm text-accent font-medium">03</span></div><h3 class="font-heading text-lg text-light tracking-tight mb-3">Develop</h3><p class="text-sm text-light/60 leading-relaxed">Building with clean, efficient code. Responsive, fast, and optimized for search engines.</p></div>
+                <div class="text-center"><div class="w-16 h-16 rounded-full border-2 border-accent flex items-center justify-center mx-auto mb-6"><span class="font-mono text-sm text-accent font-medium">04</span></div><h3 class="font-heading text-lg text-light tracking-tight mb-3">Launch</h3><p class="text-sm text-light/60 leading-relaxed">Rigorous testing, deployment, and ongoing support to ensure everything runs smoothly.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <p class="font-mono text-xs font-bold uppercase tracking-widest text-accent mb-4">Testimonials</p>
+                <h2 class="text-4xl md:text-5xl text-heading tracking-tight leading-none mb-6">What Clients Say</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="border border-border rounded-lg p-8 bg-bg-alt">
+                    <div class="flex gap-1 mb-6"><iconify-icon icon="lucide:star" width="16" class="text-accent"></iconify-icon><iconify-icon icon="lucide:star" width="16" class="text-accent"></iconify-icon><iconify-icon icon="lucide:star" width="16" class="text-accent"></iconify-icon><iconify-icon icon="lucide:star" width="16" class="text-accent"></iconify-icon><iconify-icon icon="lucide:star" width="16" class="text-accent"></iconify-icon></div>
+                    <p class="text-sm text-body/80 leading-relaxed mb-6 italic">"Absolutely transformed our online presence. The new website not only looks stunning but has doubled our inbound leads. Professional, responsive, and truly talented."</p>
+                    <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-card flex items-center justify-center"><span class="font-heading text-sm text-heading font-medium">RK</span></div><div><p class="text-sm font-medium text-heading">Rajesh Kumar</p><p class="font-mono text-xs text-body/60">CEO, TechVentures</p></div></div>
+                </div>
+                <div class="border border-border rounded-lg p-8 bg-bg-alt">
+                    <div class="flex gap-1 mb-6"><iconify-icon icon="lucide:star" width="16" class="text-accent"></iconify-icon><iconify-icon icon="lucide:star" width="16" class="text-accent"></iconify-icon><iconify-icon icon="lucide:star" width="16" class="text-accent"></iconify-icon><iconify-icon icon="lucide:star" width="16" class="text-accent"></iconify-icon><iconify-icon icon="lucide:star" width="16" class="text-accent"></iconify-icon></div>
+                    <p class="text-sm text-body/80 leading-relaxed mb-6 italic">"Working with WDI was a breeze. They understood our brand perfectly and delivered a website that exceeded all expectations. Our customers love the new experience."</p>
+                    <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-card flex items-center justify-center"><span class="font-heading text-sm text-heading font-medium">PS</span></div><div><p class="text-sm font-medium text-heading">Priya Sharma</p><p class="font-mono text-xs text-body/60">Founder, StyleHive</p></div></div>
+                </div>
+                <div class="border border-border rounded-lg p-8 bg-bg-alt">
+                    <div class="flex gap-1 mb-6"><iconify-icon icon="lucide:star" width="16" class="text-accent"></iconify-icon><iconify-icon icon="lucide:star" width="16" class="text-accent"></iconify-icon><iconify-icon icon="lucide:star" width="16" class="text-accent"></iconify-icon><iconify-icon icon="lucide:star" width="16" class="text-accent"></iconify-icon><iconify-icon icon="lucide:star" width="16" class="text-accent"></iconify-icon></div>
+                    <p class="text-sm text-body/80 leading-relaxed mb-6 italic">"The e-commerce site they built for us generates 3x more revenue than before. Clean design, fast loading, and seamless checkout experience. Highly recommended!"</p>
+                    <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-card flex items-center justify-center"><span class="font-heading text-sm text-heading font-medium">AM</span></div><div><p class="text-sm font-medium text-heading">Amit Mehta</p><p class="font-mono text-xs text-body/60">Director, CraftIndia</p></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-24 px-6 bg-bg-alt">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-16">
+                <p class="font-mono text-xs font-bold uppercase tracking-widest text-accent mb-4">FAQ</p>
+                <h2 class="text-4xl md:text-5xl text-heading tracking-tight leading-none mb-6">Common Questions</h2>
+            </div>
+            <div class="space-y-4">
+                <details class="group border border-border rounded-lg bg-bg"><summary class="flex items-center justify-between p-6 cursor-pointer"><span class="font-heading text-base text-heading pr-4">How much does a website design cost?</span><iconify-icon icon="lucide:plus" width="20" class="text-body flex-shrink-0 group-open:hidden"></iconify-icon><iconify-icon icon="lucide:minus" width="20" class="text-accent flex-shrink-0 hidden group-open:block"></iconify-icon></summary><div class="px-6 pb-6"><p class="text-sm text-body/80 leading-relaxed">Website design starts from just ₹499. The final cost depends on the project scope and complexity. I provide detailed quotes after understanding your requirements — no hidden fees, no surprises.</p></div></details>
+                <details class="group border border-border rounded-lg bg-bg"><summary class="flex items-center justify-between p-6 cursor-pointer"><span class="font-heading text-base text-heading pr-4">How long does it take to build a website?</span><iconify-icon icon="lucide:plus" width="20" class="text-body flex-shrink-0 group-open:hidden"></iconify-icon><iconify-icon icon="lucide:minus" width="20" class="text-accent flex-shrink-0 hidden group-open:block"></iconify-icon></summary><div class="px-6 pb-6"><p class="text-sm text-body/80 leading-relaxed">Typically 2-6 weeks depending on complexity. A simple 5-page website takes about 2 weeks, while e-commerce or complex projects may take 4-6 weeks.</p></div></details>
+                <details class="group border border-border rounded-lg bg-bg"><summary class="flex items-center justify-between p-6 cursor-pointer"><span class="font-heading text-base text-heading pr-4">Do you offer ongoing maintenance?</span><iconify-icon icon="lucide:plus" width="20" class="text-body flex-shrink-0 group-open:hidden"></iconify-icon><iconify-icon icon="lucide:minus" width="20" class="text-accent flex-shrink-0 hidden group-open:block"></iconify-icon></summary><div class="px-6 pb-6"><p class="text-sm text-body/80 leading-relaxed">Yes! I offer monthly maintenance packages that include security updates, backups, content changes, performance monitoring, and priority support.</p></div></details>
+                <details class="group border border-border rounded-lg bg-bg"><summary class="flex items-center justify-between p-6 cursor-pointer"><span class="font-heading text-base text-heading pr-4">Will my website be mobile-friendly?</span><iconify-icon icon="lucide:plus" width="20" class="text-body flex-shrink-0 group-open:hidden"></iconify-icon><iconify-icon icon="lucide:minus" width="20" class="text-accent flex-shrink-0 hidden group-open:block"></iconify-icon></summary><div class="px-6 pb-6"><p class="text-sm text-body/80 leading-relaxed">Absolutely. I follow a mobile-first design approach. Every website I build is fully responsive and tested across all major devices and browsers.</p></div></details>
+                <details class="group border border-border rounded-lg bg-bg"><summary class="flex items-center justify-between p-6 cursor-pointer"><span class="font-heading text-base text-heading pr-4">Can you help with SEO and ranking on Google?</span><iconify-icon icon="lucide:plus" width="20" class="text-body flex-shrink-0 group-open:hidden"></iconify-icon><iconify-icon icon="lucide:minus" width="20" class="text-accent flex-shrink-0 hidden group-open:block"></iconify-icon></summary><div class="px-6 pb-6"><p class="text-sm text-body/80 leading-relaxed">Yes. Every website I build comes with foundational SEO — clean code, fast loading, proper meta tags, schema markup, and semantic HTML.</p></div></details>
+                <details class="group border border-border rounded-lg bg-bg"><summary class="flex items-center justify-between p-6 cursor-pointer"><span class="font-heading text-base text-heading pr-4">Do you work with clients outside Sri Ganganagar?</span><iconify-icon icon="lucide:plus" width="20" class="text-body flex-shrink-0 group-open:hidden"></iconify-icon><iconify-icon icon="lucide:minus" width="20" class="text-accent flex-shrink-0 hidden group-open:block"></iconify-icon></summary><div class="px-6 pb-6"><p class="text-sm text-body/80 leading-relaxed">Definitely! I work with clients across India and globally. Distance is never a barrier — I use video calls and real-time collaboration tools.</p></div></details>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <p class="font-mono text-xs font-bold uppercase tracking-widest text-accent mb-4">Get In Touch</p>
+                <h2 class="text-4xl md:text-5xl text-heading tracking-tight leading-none mb-6">Let's Build Something<br>Amazing Together</h2>
+                <p class="text-base text-body/80 leading-relaxed">Have a project in mind? I'd love to hear about it. Fill out the form below or reach out directly — I respond within 24 hours.</p>
+            </div>
+            <div class="grid md:grid-cols-5 gap-12">
+                <div class="md:col-span-2 space-y-8">
+                    <div>
+                        <h3 class="font-heading text-lg text-heading tracking-tight mb-4">Contact Details</h3>
+                        <div class="space-y-4">
+                            <a href="tel:8000765448" class="flex items-center gap-4 group">
+                                <div class="w-12 h-12 rounded-lg bg-card flex items-center justify-center flex-shrink-0 group-hover:bg-accent transition-colors duration-150"><iconify-icon icon="lucide:phone" width="20" class="text-heading group-hover:text-light transition-colors duration-150"></iconify-icon></div>
+                                <div><p class="font-mono text-xs text-body/60 uppercase tracking-wider">Phone</p><p class="text-sm text-heading font-medium group-hover:text-accent transition-colors duration-150">8000765448</p></div>
+                            </a>
+                            <a href="mailto:webdesignindia24@gmail.com" class="email-link flex items-center gap-4 group">
+                                <div class="w-12 h-12 rounded-lg bg-card flex items-center justify-center flex-shrink-0 group-hover:bg-accent transition-colors duration-150"><iconify-icon icon="lucide:mail" width="20" class="text-heading group-hover:text-light transition-colors duration-150"></iconify-icon></div>
+                                <div><p class="font-mono text-xs text-body/60 uppercase tracking-wider">Email</p><p class="text-sm text-heading font-medium">webdesignindia24@gmail.com</p></div>
+                            </a>
+                            <a href="https://maps.google.com/?q=Sri+Ganganagar+Rajasthan+335002" target="_blank" class="flex items-center gap-4 group">
+                                <div class="w-12 h-12 rounded-lg bg-card flex items-center justify-center flex-shrink-0 group-hover:bg-accent transition-colors duration-150"><iconify-icon icon="lucide:map-pin" width="20" class="text-heading group-hover:text-light transition-colors duration-150"></iconify-icon></div>
+                                <div><p class="font-mono text-xs text-body/60 uppercase tracking-wider">Location</p><p class="text-sm text-heading font-medium group-hover:text-accent transition-colors duration-150">Sri Ganganagar, Rajasthan</p><p class="font-mono text-xs text-body/60">PIN: 335002</p></div>
+                            </a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-heading text-lg text-heading tracking-tight mb-4">Follow Me</h3>
+                        <div class="flex gap-3">
+                            <a href="#" class="w-10 h-10 rounded-lg border border-border flex items-center justify-center hover:border-accent hover:text-accent transition-colors duration-150 text-body"><iconify-icon icon="lucide:instagram" width="18"></iconify-icon></a>
+                            <a href="#" class="w-10 h-10 rounded-lg border border-border flex items-center justify-center hover:border-accent hover:text-accent transition-colors duration-150 text-body"><iconify-icon icon="lucide:linkedin" width="18"></iconify-icon></a>
+                            <a href="#" class="w-10 h-10 rounded-lg border border-border flex items-center justify-center hover:border-accent hover:text-accent transition-colors duration-150 text-body"><iconify-icon icon="lucide:twitter" width="18"></iconify-icon></a>
+                            <a href="#" class="w-10 h-10 rounded-lg border border-border flex items-center justify-center hover:border-accent hover:text-accent transition-colors duration-150 text-body"><iconify-icon icon="lucide:dribbble" width="18"></iconify-icon></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:col-span-3">
+                    <form id="contact-form" class="border border-border rounded-lg p-8 bg-bg-alt">
+                        <div class="grid sm:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="font-mono text-xs uppercase tracking-wider text-body/70 block mb-2">Your Name *</label>
+                                <input type="text" name="from_name" required class="w-full px-4 py-3 border border-border rounded bg-bg text-heading text-sm focus:outline-none focus:border-accent transition-colors duration-150" placeholder="John Doe">
+                            </div>
+                            <div>
+                                <label class="font-mono text-xs uppercase tracking-wider text-body/70 block mb-2">Phone Number</label>
+                                <input type="tel" name="from_phone" class="w-full px-4 py-3 border border-border rounded bg-bg text-heading text-sm focus:outline-none focus:border-accent transition-colors duration-150" placeholder="+91 98765 43210">
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <label class="font-mono text-xs uppercase tracking-wider text-body/70 block mb-2">Email Address *</label>
+                            <input type="email" name="from_email" required class="w-full px-4 py-3 border border-border rounded bg-bg text-heading text-sm focus:outline-none focus:border-accent transition-colors duration-150" placeholder="you@example.com">
+                        </div>
+                        <div class="mb-6">
+                            <label class="font-mono text-xs uppercase tracking-wider text-body/70 block mb-2">Project Type</label>
+                            <select name="project_type" class="w-full px-4 py-3 border border-border rounded bg-bg text-heading text-sm focus:outline-none focus:border-accent transition-colors duration-150 appearance-none">
+                                <option value="">Select a service</option>
+                                <option>Website Design</option>
+                                <option>Web Development</option>
+                                <option>E-Commerce Store</option>
+                                <option>Website Redesign</option>
+                                <option>SEO & Optimization</option>
+                                <option>Maintenance & Support</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="mb-6">
+                            <label class="font-mono text-xs uppercase tracking-wider text-body/70 block mb-2">Budget Range</label>
+                            <select name="budget" class="w-full px-4 py-3 border border-border rounded bg-bg text-heading text-sm focus:outline-none focus:border-accent transition-colors duration-150 appearance-none">
+                                <option value="">Select budget range</option>
+                                <option>₹499 - ₹2,999</option>
+                                <option>₹3,000 - ₹7,999</option>
+                                <option>₹8,000 - ₹15,999</option>
+                                <option>₹16,000 - ₹29,999</option>
+                                <option>₹30,000+</option>
+                            </select>
+                        </div>
+                        <div class="mb-8">
+                            <label class="font-mono text-xs uppercase tracking-wider text-body/70 block mb-2">Tell Me About Your Project *</label>
+                            <textarea name="message" required rows="5" class="w-full px-4 py-3 border border-border rounded bg-bg text-heading text-sm focus:outline-none focus:border-accent transition-colors duration-150 resize-none" placeholder="Describe your project, goals, and any specific requirements..."></textarea>
+                        </div>
+                        <button type="submit" id="submit-btn" class="w-full bg-dark text-light font-mono text-xs uppercase tracking-wider px-8 py-3 rounded hover:bg-dark-hover transition-all duration-150 flex items-center justify-center gap-2">
+                            <span id="btn-text">Send Message</span>
+                            <iconify-icon id="btn-icon" icon="lucide:arrow-right" width="16"></iconify-icon>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-dark">
+        <div class="max-w-3xl mx-auto text-center">
+            <h2 class="text-4xl md:text-5xl text-light tracking-tight leading-none mb-6">Ready to Elevate<br>Your Online Presence?</h2>
+            <p class="text-base text-light/70 leading-relaxed mb-4 max-w-xl mx-auto">Let's turn your vision into a website that not only looks incredible but drives real business growth.</p>
+            <p class="font-mono text-sm text-accent mb-10">Website design starting from just ₹499</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="tel:8000765448" class="inline-flex items-center justify-center gap-2 bg-accent text-dark font-mono text-xs uppercase tracking-wider px-8 py-3 rounded hover:bg-accent/90 transition-all duration-150"><iconify-icon icon="lucide:phone" width="16"></iconify-icon>Call 8000765448</a>
+                <a href="mailto:webdesignindia24@gmail.com" class="email-link inline-flex items-center justify-center gap-2 border border-light/30 text-light font-mono text-xs uppercase tracking-wider px-8 py-3 rounded hover:bg-light/10 transition-all duration-150"><iconify-icon icon="lucide:mail" width="16"></iconify-icon>Email Me</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-border py-16 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-dark rounded-lg flex items-center justify-center"><span class="text-light font-heading font-semibold text-lg">W</span></div>
+                        <div><span class="font-heading font-semibold text-heading text-lg tracking-tight">Web Design India</span><span class="block font-mono text-xs text-body/60 -mt-0.5">[w.d.i]</span></div>
+                    </div>
+                    <p class="text-sm text-body/80 leading-relaxed max-w-sm mb-6">Crafting beautiful, high-performing websites that help businesses grow. Based in Sri Ganganagar, Rajasthan — trusted by clients across India and beyond. Website design starting from ₹499.</p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-9 h-9 rounded border border-border flex items-center justify-center hover:border-accent hover:text-accent transition-colors duration-150 text-body/60"><iconify-icon icon="lucide:instagram" width="16"></iconify-icon></a>
+                        <a href="#" class="w-9 h-9 rounded border border-border flex items-center justify-center hover:border-accent hover:text-accent transition-colors duration-150 text-body/60"><iconify-icon icon="lucide:linkedin" width="16"></iconify-icon></a>
+                        <a href="#" class="w-9 h-9 rounded border border-border flex items-center justify-center hover:border-accent hover:text-accent transition-colors duration-150 text-body/60"><iconify-icon icon="lucide:twitter" width="16"></iconify-icon></a>
+                        <a href="#" class="w-9 h-9 rounded border border-border flex items-center justify-center hover:border-accent hover:text-accent transition-colors duration-150 text-body/60"><iconify-icon icon="lucide:dribbble" width="16"></iconify-icon></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-mono text-xs font-bold uppercase tracking-widest text-heading mb-4">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#services" class="text-sm text-body/80 hover:text-accent transition-colors duration-150">Services</a></li>
+                        <li><a href="#work" class="text-sm text-body/80 hover:text-accent transition-colors duration-150">Portfolio</a></li>
+                        <li><a href="#about" class="text-sm text-body/80 hover:text-accent transition-colors duration-150">About Me</a></li>
+                        <li><a href="#testimonials" class="text-sm text-body/80 hover:text-accent transition-colors duration-150">Testimonials</a></li>
+                        <li><a href="#faq" class="text-sm text-body/80 hover:text-accent transition-colors duration-150">FAQ</a></li>
+                        <li><a href="#contact" class="text-sm text-body/80 hover:text-accent transition-colors duration-150">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-mono text-xs font-bold uppercase tracking-widest text-heading mb-4">Contact</h4>
+                    <ul class="space-y-3">
+                        <li><a href="tel:8000765448" class="text-sm text-body/80 hover:text-accent transition-colors duration-150">8000765448</a></li>
+                        <li><a href="mailto:webdesignindia24@gmail.com" class="email-link text-sm text-body/80">webdesignindia24@gmail.com</a></li>
+                        <li><a href="https://maps.google.com/?q=Sri+Ganganagar+Rajasthan+335002" target="_blank" class="text-sm text-body/80 hover:text-accent transition-colors duration-150">Sri Ganganagar, Rajasthan 335002</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-border pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="font-mono text-xs text-body/60">© 2025 Web Design India [w.d.i]. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="font-mono text-xs text-body/60 hover:text-accent transition-colors duration-150">Privacy Policy</a>
+                    <a href="#" class="font-mono text-xs text-body/60 hover:text-accent transition-colors duration-150">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/918000765448?text=Hi%2C%20I%20need%20a%20website%20designed.%20Can%20we%20discuss?" target="_blank" class="fixed bottom-6 left-6 z-50 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition-colors duration-150 hover:scale-110 transform" aria-label="Chat on WhatsApp">
+        <iconify-icon icon="lucide:message-circle" width="26" class="text-white"></iconify-icon>
+    </a>
+
+    <button id="back-to-top" class="fixed bottom-6 right-6 z-50 w-12 h-12 bg-dark rounded-full flex items-center justify-center shadow-lg hover:bg-dark-hover transition-all duration-150 opacity-0 pointer-events-none" aria-label="Back to top">
+        <iconify-icon icon="lucide:arrow-up" width="20" class="text-light"></iconify-icon>
+    </button>
+
+    <script>
+        // ═══ YOUR EMAILJS KEYS — ALREADY CONFIGURED ═══
+        emailjs.init("uX3pqiOzMoaMqkB02");
+
+        const EMAILJS_SERVICE_ID = "service_pogtt5n";
+        const EMAILJS_TEMPLATE_ID = "template_pogtt5n";
+        // ═════════════════════════════════════════════
+
+        const menuBtn = document.getElementById('menu-btn');
+        const menuClose = document.getElementById('menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuOverlay = document.getElementById('menu-overlay');
+        document.querySelectorAll('.mobile-nav-link').forEach(link => link.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            menuOverlay.classList.add('hidden');
+            document.body.style.overflow = '';
+        }));
+        menuBtn.addEventListener('click', () => { mobileMenu.classList.add('open'); menuOverlay.classList.remove('hidden'); document.body.style.overflow = 'hidden'; });
+        menuClose.addEventListener('click', () => { mobileMenu.classList.remove('open'); menuOverlay.classList.add('hidden'); document.body.style.overflow = ''; });
+        menuOverlay.addEventListener('click', () => { mobileMenu.classList.remove('open'); menuOverlay.classList.add('hidden'); document.body.style.overflow = ''; });
+
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            navbar.style.boxShadow = window.scrollY > 10 ? '0 1px 2px 0 rgb(0 0 0 / 0.05)' : 'none';
+            if (window.scrollY > 600) { backToTop.style.opacity = '1'; backToTop.style.pointerEvents = 'auto'; }
+            else { backToTop.style.opacity = '0'; backToTop.style.pointerEvents = 'none'; }
+        });
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        function showToast(message, isError) {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            document.getElementById('toast-message').textContent = message;
+            if (isError) { toast.classList.add('error'); icon.setAttribute('icon','lucide:alert-circle'); icon.className = 'text-red-300 flex-shrink-0'; }
+            else { toast.classList.remove('error'); icon.setAttribute('icon','lucide:check-circle'); icon.className = 'text-accent flex-shrink-0'; }
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 4000);
+        }
+
+        const contactForm = document.getElementById('contact-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const btnText = document.getElementById('btn-text');
+        const btnIcon = document.getElementById('btn-icon');
+
+        contactForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            submitBtn.disabled = true;
+            btnText.textContent = 'Sending...';
+            btnIcon.setAttribute('icon', 'lucide:loader-2');
+            btnIcon.classList.add('animate-spin');
+
+            try {
+                const result = await emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, this);
+                if (result.status === 200) {
+                    showToast("Message sent successfully! I'll get back to you within 24 hours.");
+                    contactForm.reset();
+                } else {
+                    showToast('Something went wrong. Please try again or call 8000765448.', true);
+                }
+            } catch (error) {
+                console.error('EmailJS Error:', error);
+                showToast('Failed to send. Please check internet or call 8000765448 directly.', true);
+            } finally {
+                submitBtn.disabled = false;
+                btnText.textContent = 'Send Message';
+                btnIcon.setAttribute('icon', 'lucide:arrow-right');
+                btnIcon.classList.remove('animate-spin');
+            }
+        });
+
+        const statNumbers = document.querySelectorAll('.stat-number');
+        let countersAnimated = false;
+        function animateCounters() {
+            statNumbers.forEach(el => {
+                const target = parseInt(el.getAttribute('data-target'));
+                const startTime = performance.now();
+                function update(t) {
+                    const p = Math.min((t - startTime) / 2000, 1);
+                    el.textContent = Math.round((1 - Math.pow(1 - p, 3)) * target) + (target === 98 ? '%' : '+');
+                    if (p < 1) requestAnimationFrame(update);
+                }
+                requestAnimationFrame(update);
+            });
+        }
+        new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting && !countersAnimated) { countersAnimated = true; animateCounters(); } }); }, { threshold: 0.3 }).observe(statNumbers[0].parentElement.parentElement);
+
+        new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; } }); }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' })
+        .observe(document.querySelectorAll('section > div').forEach(el => { el.style.opacity = '0'; el.style.transform = 'translateY(20px)'; el.style.transition = 'opacity 0.6s ease, transform 0.6s ease'; }));
+    </script>
+</body>
+</html>
